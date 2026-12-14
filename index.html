@@ -6,36 +6,38 @@
 <title>Titanrep
 No-Barbell AI Gym Tracker</title>
 <meta name="description" content="Titanrep is a barbell-free workout app for iPhone. Machines, cables, and dumbbells, with full programs, target weights figured for you, and AI coaching. Built for iPhone Duo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <style>
-  :root { --orange:#f97316; --bg:#0b0b0f; --card:#16161d; --text:#f5f5f7; --muted:#a1a1aa; }
+  :root { --orange:#FF5A1F; --bg:#F2F2F5; --card:#FFFFFF; --surface2:#ECECF0; --text:#1C1B1A; --muted:#62626C; --border:#C6C6D1; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system, system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  body { font-family:"Inter", system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
   .wrap { max-width:900px; margin:0 auto; padding:0 20px; }
   header { padding:64px 0 40px; text-align:center; }
-  h1 { font-size:48px; letter-spacing:-1px; margin:20px 0 8px; }
+  h1 { font-family:"Archivo", system-ui, sans-serif; font-weight:900; font-size:48px; letter-spacing:-1px; margin:20px 0 8px; }
   .tagline { font-size:22px; color:var(--muted); max-width:640px; margin:0 auto; }
   .tagline strong { color:var(--orange); font-weight:600; }
   img.header { width:100%; border-radius:16px; margin:40px 0 8px; }
   section { padding:40px 0; }
-  h2 { font-size:30px; letter-spacing:-0.5px; margin-bottom:16px; }
+  h2 { font-family:"Archivo", system-ui, sans-serif; font-weight:800; font-size:30px; letter-spacing:-0.5px; margin-bottom:16px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
-  .card { background:var(--card); border:1px solid #26262f; border-radius:16px; padding:24px; }
-  .card h3 { font-size:19px; margin-bottom:8px; color:var(--orange); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; }
+  .card h3 { font-family:"Archivo", system-ui, sans-serif; font-weight:800; font-size:19px; margin-bottom:8px; color:var(--orange); }
   .card p { color:var(--muted); font-size:16px; }
   .price { text-align:center; }
   .price .big { font-size:40px; font-weight:700; }
   .price p { color:var(--muted); }
-  .signup { background:var(--card); border:1px solid #26262f; border-radius:16px; padding:32px 24px; text-align:center; }
+  .signup { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:32px 24px; text-align:center; }
   .signup p { color:var(--muted); max-width:520px; margin:0 auto 20px; }
   form { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
-  input[type=email] { font-size:17px; padding:14px 16px; border-radius:12px; border:1px solid #33333d; background:#0b0b0f; color:var(--text); width:min(340px,100%); }
+  input[type=email] { font-size:17px; padding:14px 16px; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--text); width:min(340px,100%); }
   input[type=email]:focus { outline:2px solid var(--orange); border-color:transparent; }
-  button { font-size:17px; font-weight:600; padding:14px 28px; border-radius:12px; border:none; background:var(--orange); color:#fff; cursor:pointer; }
+  button { font-family:"Archivo", system-ui, sans-serif; font-size:17px; font-weight:800; padding:14px 28px; border-radius:12px; border:none; background:var(--orange); color:#fff; cursor:pointer; }
   button:disabled { opacity:0.6; cursor:default; }
   #msg { margin-top:16px; font-size:16px; min-height:24px; }
-  #msg.ok { color:#4ade80; }
-  #msg.err { color:#f87171; }
-  .toggle { display:inline-flex; background:#0b0b0f; border:1px solid #33333d; border-radius:999px; padding:4px; margin-bottom:24px; }
+  #msg.ok { color:#15803D; }
+  #msg.err { color:#DC2626; }
+  .toggle { display:inline-flex; background:var(--card); border:1px solid var(--border); border-radius:999px; padding:4px; margin-bottom:24px; }
   .toggle button { background:transparent; color:var(--muted); padding:10px 28px; border-radius:999px; font-size:16px; }
   .toggle button.active { background:var(--orange); color:#fff; }
   .shots { text-align:center; }
@@ -44,15 +46,15 @@ No-Barbell AI Gym Tracker</title>
   .gallery img { width:100%; border-radius:14px; display:block; }
   .compare { overflow-x:auto; }
   .compare table { border-collapse:collapse; width:100%; min-width:640px; }
-  .compare th, .compare td { border:1px solid #26262f; padding:10px 6px; text-align:center; font-size:14px; }
-  .compare thead th { background:#16161d; color:var(--text); vertical-align:top; }
+  .compare th, .compare td { border:1px solid var(--border); padding:10px 6px; text-align:center; font-size:14px; }
+  .compare thead th { background:var(--surface2); color:var(--text); vertical-align:top; }
   .compare thead th.titanrep { background:var(--orange); color:#fff; }
   .compare .price { display:block; font-weight:400; font-size:12px; margin-top:4px; }
-  .compare tbody th { text-align:left; background:#16161d; font-weight:600; }
-  .compare td.titanrep { background:#2a1a0d; font-weight:700; }
-  .compare td.yes { color:#4ade80; font-size:18px; }
-  .compare td.partial { color:#fbbf24; font-size:18px; }
-  .compare td.no { color:#f87171; font-size:16px; }
+  .compare tbody th { text-align:left; background:var(--card); font-weight:600; }
+  .compare td.titanrep { background:#FFE9E0; font-weight:700; }
+  .compare td.yes { color:#15803D; font-size:18px; }
+  .compare td.partial { color:#B45309; font-size:18px; }
+  .compare td.no { color:#DC2626; font-size:16px; }
   .compare .legend { margin-top:12px; font-size:14px; color:var(--muted); }
   footer { padding:40px 0 56px; text-align:center; color:var(--muted); font-size:15px; }
   footer a { color:var(--muted); margin:0 12px; }
