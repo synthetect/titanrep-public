@@ -13,11 +13,12 @@ No-Barbell AI Gym Tracker</title>
   * { box-sizing:border-box; margin:0; padding:0; }
   body { font-family:"Inter", system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
   .wrap { max-width:900px; margin:0 auto; padding:0 20px; }
-  header { padding:64px 0 40px; text-align:center; }
-  h1 { font-family:"Archivo", system-ui, sans-serif; font-weight:900; font-size:48px; letter-spacing:-1px; margin:20px 0 8px; }
-  .tagline { font-size:22px; color:var(--muted); max-width:640px; margin:0 auto; }
+  header { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; padding:36px 0 8px; }
+  @media (max-width:700px) { header { grid-template-columns:1fr; gap:20px; } }
+  h1 { font-family:"Archivo", system-ui, sans-serif; font-weight:900; font-size:56px; letter-spacing:-1px; text-transform:uppercase; margin:0 0 8px; }
+  .tagline { font-size:22px; color:var(--muted); }
   .tagline strong { color:var(--orange); font-weight:600; }
-  img.header { width:100%; border-radius:16px; margin:40px 0 8px; }
+  img.header { width:100%; border-radius:16px; display:block; }
   section { padding:40px 0; }
   h2 { font-family:"Archivo", system-ui, sans-serif; font-weight:800; font-size:30px; letter-spacing:-0.5px; margin-bottom:16px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
@@ -65,8 +66,10 @@ No-Barbell AI Gym Tracker</title>
 <div class="wrap">
 
   <header>
-    <h1>Titanrep</h1>
-    <p class="tagline">No-Barbell AI Gym Tracker<br>Machines, cables, and dumbbells.</p>
+    <div>
+      <h1>Titanrep</h1>
+      <p class="tagline">No-Barbell AI Gym Tracker<br>Machines, cables, and dumbbells.</p>
+    </div>
     <img class="header" src="header.jpg" alt="Titanrep on iPhone">
   </header>
 
