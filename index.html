@@ -42,6 +42,18 @@ No-Barbell AI Gym Tracker</title>
   .gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
   .gallery.duo { grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
   .gallery img { width:100%; border-radius:14px; display:block; }
+  .compare { overflow-x:auto; }
+  .compare table { border-collapse:collapse; width:100%; min-width:640px; }
+  .compare th, .compare td { border:1px solid #26262f; padding:10px 6px; text-align:center; font-size:14px; }
+  .compare thead th { background:#16161d; color:var(--text); vertical-align:top; }
+  .compare thead th.titanrep { background:var(--orange); color:#fff; }
+  .compare .price { display:block; font-weight:400; font-size:12px; margin-top:4px; }
+  .compare tbody th { text-align:left; background:#16161d; font-weight:600; }
+  .compare td.titanrep { background:#2a1a0d; font-weight:700; }
+  .compare td.yes { color:#4ade80; font-size:18px; }
+  .compare td.partial { color:#fbbf24; font-size:18px; }
+  .compare td.no { color:#f87171; font-size:16px; }
+  .compare .legend { margin-top:12px; font-size:14px; color:var(--muted); }
   footer { padding:40px 0 56px; text-align:center; color:var(--muted); font-size:15px; }
   footer a { color:var(--muted); margin:0 12px; }
   footer a:hover { color:var(--orange); }
@@ -95,6 +107,34 @@ No-Barbell AI Gym Tracker</title>
     <div class="gallery" id="gallery"></div>
   </section>
 
+  <section>
+    <h2>How Titanrep compares</h2>
+    <div class="compare">
+<table>
+<thead><tr><th scope="col">Feature</th><th scope="col" class="titanrep">Titanrep<span class="price">$29.99/yr</span></th><th scope="col" class="">Hevy<span class="price">$23.99/yr</span></th><th scope="col" class="">Strong<span class="price">$29.99/yr</span></th><th scope="col" class="">Fitbod<span class="price">$95.99/yr</span></th><th scope="col" class="">Jefit<span class="price">$69.99/yr</span></th><th scope="col" class="">Boostcamp<span class="price">Free / Pro $59.99/yr</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">No barbells</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="no" aria-label="no">✗</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="no" aria-label="no">✗</td></tr>
+<tr><th scope="row">No account</th><td class="yes titanrep" aria-label="yes">✓</td><td class="no" aria-label="no">✗</td><td class="no" aria-label="no">✗</td><td class="no" aria-label="no">✗</td><td class="no" aria-label="no">✗</td><td class="no" aria-label="no">✗</td></tr>
+<tr><th scope="row">Duo support</th><td class="yes titanrep" aria-label="yes">✓</td><td class="no" aria-label="no">✗</td><td class="no" aria-label="no">✗</td><td class="no" aria-label="no">✗</td><td class="no" aria-label="no">✗</td><td class="no" aria-label="no">✗</td></tr>
+<tr><th scope="row">Pain flag swap</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="no" aria-label="no">✗</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td></tr>
+<tr><th scope="row">Workout info calculated</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="no" aria-label="no">✗</td><td class="yes" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td></tr>
+<tr><th scope="row">Alternates every spot</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td></tr>
+<tr><th scope="row">Stall + deload figured</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="no" aria-label="no">✗</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td></tr>
+<tr><th scope="row">AI coaching</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="no" aria-label="no">✗</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td></tr>
+<tr><th scope="row">Goal programs</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="no" aria-label="no">✗</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td></tr>
+<tr><th scope="row">Rest timer calculated</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="yes" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td></tr>
+<tr><th scope="row">Every PR + date</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td></tr>
+<tr><th scope="row">Export history</th><td class="yes titanrep" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td></tr>
+<tr><th scope="row">Workout history</th><td class="yes titanrep" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td></tr>
+<tr><th scope="row">Exercise history</th><td class="yes titanrep" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td></tr>
+<tr><th scope="row">Manual</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td></tr>
+<tr><th scope="row">Apple Watch app</th><td class="partial titanrep" aria-label="partial">◐</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="yes" aria-label="yes">✓</td></tr>
+</tbody></table>
+    <p class="legend">✓ Yes &nbsp; ◐ Partially &nbsp; ✗ No</p>
+    <p class="legend">Prices and features checked December 14, 2026.</p>
+    </div>
+  </section>
+
   <section class="price">
     <h2>Log your first workout free</h2>
     <p class="big">$4.99/mo &nbsp;·&nbsp; $29.99/yr</p>
@@ -103,8 +143,8 @@ No-Barbell AI Gym Tracker</title>
 
   <section>
     <div class="signup">
-      <h2>Get the launch email</h2>
-      <p>Titanrep is coming to the App Store. Leave your email and you'll get one message on launch day. No spam, no list-selling.</p>
+      <h2>Be first to test Titanrep</h2>
+      <p>Titanrep is coming to the App Store. Leave your email to be first in line to test it, and you'll get one message on launch day. No spam, no list-selling.</p>
       <form id="waitlist">
         <input type="email" id="email" placeholder="you@example.com" required autocomplete="email">
         <button type="submit" id="btn">Sign me up</button>
@@ -153,7 +193,7 @@ No-Barbell AI Gym Tracker</title>
       });
       if (res.ok) {
         msg.className = "ok";
-        msg.textContent = "You're on the list. Watch your inbox on launch day.";
+        msg.textContent = "You're on the list. Watch your inbox for testing and launch day.";
         form.reset();
       } else if (res.status === 409) {
         msg.className = "ok";
