@@ -13,11 +13,12 @@ No-Barbell AI Gym Tracker</title>
   * { box-sizing:border-box; margin:0; padding:0; }
   body { font-family:"Inter", system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
   .wrap { max-width:900px; margin:0 auto; padding:0 20px; }
-  header { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; padding:36px 0 8px; }
+  header { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; background:#171310; margin:0 calc(50% - 50vw); padding:44px max(20px, calc(50vw - 430px)) 44px; }
   @media (max-width:700px) { header { grid-template-columns:1fr; gap:20px; } }
   h1 { font-family:"Anton", "Archivo", sans-serif; font-weight:400; font-size:84px; line-height:0.95; letter-spacing:1px; transform:skewX(-8deg); transform-origin:left bottom; text-transform:uppercase; margin:0 0 6px; background:linear-gradient(180deg,#E8B84B 0%,#C98A1B 45%,#8A5A08 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
   h1 .title-art { display:block; width:min(430px,100%); height:auto; }
-  .tagline { font-size:22px; line-height:1.25; color:var(--muted); }
+  .tagline { font-size:22px; line-height:1.25; color:#D8D2C8; }
+  .hero-btn { display:inline-block; margin-top:22px; background:var(--orange); color:#fff; font-family:"Archivo", system-ui, sans-serif; font-weight:800; font-size:17px; padding:14px 28px; border-radius:12px; text-decoration:none; }
   .tagline strong { color:var(--orange); font-weight:600; }
   img.header { width:100%; border-radius:16px; display:block; }
   section { padding:40px 0; }
@@ -70,6 +71,7 @@ No-Barbell AI Gym Tracker</title>
     <div>
       <h1 aria-label="Titanrep"><img class="title-art" src="title.png" alt="Titanrep"></h1>
       <p class="tagline">No-Barbell AI Gym Tracker<br>Machines, cables, and dumbbells.<br><strong>iOS only for now.</strong></p>
+      <a class="hero-btn" href="#signup">Be first to test Titanrep</a>
     </div>
     <img class="header" src="header.jpg" alt="Titanrep on iPhone">
   </header>
@@ -160,7 +162,7 @@ No-Barbell AI Gym Tracker</title>
   </section>
 
   <section>
-    <div class="signup">
+    <div class="signup" id="signup">
       <h2>Be first to test Titanrep</h2>
       <p>Leave your email and we will send you an invitation with instructions when testing opens. Testing is free. You will also get a message on launch day. iOS only for now.</p>
       <form id="waitlist">
