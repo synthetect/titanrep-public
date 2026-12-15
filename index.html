@@ -16,6 +16,7 @@ No-Barbell AI Gym Tracker</title>
   header { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; padding:36px 0 8px; }
   @media (max-width:700px) { header { grid-template-columns:1fr; gap:20px; } }
   h1 { font-family:"Anton", "Archivo", sans-serif; font-weight:400; font-size:84px; line-height:0.95; letter-spacing:1px; transform:skewX(-8deg); transform-origin:left bottom; text-transform:uppercase; margin:0 0 6px; background:linear-gradient(180deg,#E8B84B 0%,#C98A1B 45%,#8A5A08 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1 .mask-a { height:0.74em; width:auto; vertical-align:-0.02em; margin:0 0.03em; }
   .tagline { font-size:22px; line-height:1.25; color:var(--muted); }
   .tagline strong { color:var(--orange); font-weight:600; }
   img.header { width:100%; border-radius:16px; display:block; }
@@ -67,7 +68,7 @@ No-Barbell AI Gym Tracker</title>
 
   <header>
     <div>
-      <h1>Titanrep</h1>
+      <h1 aria-label="Titanrep"><span aria-hidden="true">Tit</span><img class="mask-a" src="mask.png" alt="" aria-hidden="true"><span aria-hidden="true">nrep</span></h1>
       <p class="tagline">No-Barbell AI Gym Tracker<br>Machines, cables, and dumbbells.<br><strong>iOS only for now.</strong></p>
     </div>
     <img class="header" src="header.jpg" alt="Titanrep on iPhone">
