@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Titanrep — No-Barbell AI Gym Tracker</title>
 <meta name="description" content="Titanrep is a barbell-free workout app for iPhone. Machines, cables, and dumbbells, with full programs, target weights figured for you, and AI coaching. Built for iPhone Duo.">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Titanrep">
+<meta property="og:title" content="Titanrep — No-Barbell AI Gym Tracker">
+<meta property="og:description" content="Full workout programs for machines, cables, and dumbbells, with target weights figured for you and AI coaching. iOS only for now.">
+<meta property="og:url" content="https://titanrep.app/">
+<meta property="og:image" content="https://titanrep.app/manual/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Titanrep — No-Barbell AI Gym Tracker">
+<meta name="twitter:description" content="Full workout programs for machines, cables, and dumbbells, with target weights figured for you and AI coaching. iOS only for now.">
+<meta name="twitter:image" content="https://titanrep.app/manual/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <style>
@@ -48,13 +59,15 @@
   .gallery.duo { grid-template-columns:repeat(3, minmax(0, 1fr)); max-width:900px; }
   @media (max-width:560px) { .gallery { grid-template-columns:repeat(2, minmax(0, 1fr)); } .gallery.duo { grid-template-columns:1fr; } }
   .gallery img { width:100%; border-radius:14px; display:block; }
+  .gallery figure { margin:0; }
+  .gallery figcaption { text-align:center; font-size:14px; font-weight:600; color:var(--muted); margin-top:8px; }
   .compare { overflow-x:auto; }
   .compare table { border-collapse:collapse; width:auto; }
   .compare th, .compare td { border:1px solid var(--border); padding:10px 6px; text-align:center; font-size:14px; }
   .compare thead th { background:var(--surface2); color:var(--text); vertical-align:top; }
   .compare thead th.titanrep { background:var(--orange); color:#fff; }
   .compare .price { display:block; font-weight:400; font-size:12px; margin-top:4px; }
-  .compare tbody th { text-align:left; background:var(--card); font-weight:600; white-space:nowrap; }
+  .compare tbody th { text-align:left; background:var(--card); font-weight:600; white-space:nowrap; position:sticky; left:0; z-index:1; }
   .compare td.titanrep { background:#FFE9E0; font-weight:700; }
   .compare td.yes { color:#15803D; }
   .compare td.partial { color:#B45309; }
@@ -75,11 +88,11 @@
 </svg>
 <header>
   <div>
-    <h1 aria-label="Titanrep"><img class="title-art" src="title.png" alt="Titanrep"></h1>
+    <h1 aria-label="Titanrep"><picture><source srcset="title.webp" type="image/webp"><img class="title-art" src="title.png" alt="Titanrep"></picture></h1>
     <p class="tagline">No-Barbell AI Gym Tracker<br>Machines, cables, and dumbbells.<br><strong>iOS only for now.</strong></p>
     <a class="hero-btn" href="#signup">Test Titanrep now</a>
   </div>
-  <img class="header-icon" src="icon.png" alt="Titanrep app icon">
+  <picture><source srcset="icon.webp" type="image/webp"><img class="header-icon" src="icon.png" alt="Titanrep app icon"></picture>
 </header>
 
 <div class="wrap">
@@ -89,7 +102,7 @@
     <div class="grid">
       <div class="card">
         <h3>No barbells, ever</h3>
-        <p>Every program is built for machines, cables, and dumbbells. If your gym has no barbell rack, Titanrep was made for you.</p>
+        <p>Every program is built for machines, cables, and dumbbells. Made for gyms like Planet Fitness, apartment gyms, and hotel gyms. If your gym has no barbell rack, Titanrep was made for you.</p>
       </div>
       <div class="card">
         <h3>Full programs, 3–6 days</h3>
@@ -172,7 +185,7 @@
   <section>
     <div class="signup" id="signup">
       <h2>Test Titanrep now</h2>
-      <p>Testing is open now. Leave your email and I will personally send you an invitation with instructions. Testing is free. You will also get a message on launch day. iOS only for now.</p>
+      <p>Testing is open now. Leave your email and I will personally send you an invitation with instructions, usually within 24 hours. Testing is free. You will also get a message on launch day. iOS only for now.</p>
       <form id="waitlist">
         <input type="email" id="email" placeholder="you@example.com" required autocomplete="email">
         <button type="submit" id="btn">Sign me up</button>
@@ -241,8 +254,9 @@
   let pictures = { iphone: [], duo: [] };
   function show(kind) {
     gallery.className = "gallery" + (kind === "duo" ? " duo" : "");
+    const captions = ["Your AI coach for every workout", "No barbell? No problem", "Programs for every goal", "Every lift, guided", "Coaching that knows your training", "Every PR, tracked", "Rest timer, built in", "Train around what hurts", "Your training, organized"];
     gallery.innerHTML = pictures[kind].map((src, i) =>
-      '<img src="' + src + '" alt="Titanrep picture ' + (i + 1) + '" loading="lazy">').join("");
+      '<figure><img src="' + src + '" alt="Titanrep: ' + captions[i] + '" loading="lazy"><figcaption>' + captions[i] + '</figcaption></figure>').join("");
     tabIphone.classList.toggle("active", kind === "iphone");
     tabDuo.classList.toggle("active", kind === "duo");
     tabIphone.setAttribute("aria-selected", kind === "iphone" ? "true" : "false");
