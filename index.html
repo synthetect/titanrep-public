@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Titanrep
-No-Barbell AI Gym Tracker</title>
+<title>Titanrep — No-Barbell AI Gym Tracker</title>
 <meta name="description" content="Titanrep is a barbell-free workout app for iPhone. Machines, cables, and dumbbells, with full programs, target weights figured for you, and AI coaching. Built for iPhone Duo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
@@ -14,8 +13,8 @@ No-Barbell AI Gym Tracker</title>
   body { font-family:"Inter", system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
   @media (min-width:561px) and (max-width:900px) { body header { grid-template-columns:1.25fr 0.75fr; gap:24px; } header img.header-icon { width:clamp(160px, 28vw, 240px); } header .tagline { font-size:clamp(18px, 2.6vw, 22px); } }
   .wrap { max-width:900px; margin:0 auto; padding:0 20px; }
-  header { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; background:#171310; margin:0 calc(50% - 50vw); padding:44px max(20px, calc(50vw - 430px)) 44px; }
-  @media (max-width:560px) { header { display:block; position:relative; padding-top:28px; padding-bottom:28px; } header h1 .title-art { width:calc(100% - 86px); } header img.header-icon { position:absolute; top:28px; right:max(20px, calc(50vw - 430px)); width:62px; height:76px; object-fit:contain; margin:0; } header .tagline { font-size:17px; } header .tagline strong { font-size:15px; } header .hero-btn { display:block; text-align:center; font-size:16px; padding:14px 18px; margin-top:18px; } }
+  header { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; background:#171310; width:100%; padding:44px max(20px, calc(50% - 430px)) 44px; }
+  @media (max-width:560px) { header { display:block; position:relative; padding-top:28px; padding-bottom:28px; } header h1 .title-art { width:calc(100% - 86px); } header img.header-icon { position:absolute; top:28px; right:max(20px, calc(50% - 430px)); width:62px; height:76px; object-fit:contain; margin:0; } header .tagline { font-size:17px; } header .tagline strong { font-size:15px; } header .hero-btn { display:block; text-align:center; font-size:16px; padding:14px 18px; margin-top:18px; } }
   h1 { font-family:"Anton", "Archivo", sans-serif; font-weight:400; font-size:84px; line-height:0.95; letter-spacing:1px; transform:skewX(-8deg); transform-origin:left bottom; text-transform:uppercase; margin:0 0 6px; background:linear-gradient(180deg,#E8B84B 0%,#C98A1B 45%,#8A5A08 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
   h1 .title-art { display:block; width:min(430px,100%); height:auto; }
   .tagline { font-size:22px; line-height:1.25; color:#D8D2C8; }
@@ -45,8 +44,9 @@ No-Barbell AI Gym Tracker</title>
   .toggle button { background:transparent; color:var(--muted); padding:10px 28px; border-radius:999px; font-size:16px; }
   .toggle button.active { background:var(--orange); color:#fff; }
   .shots { text-align:center; }
-  .gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
-  .gallery.duo { grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
+  .gallery { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; max-width:680px; margin:0 auto; }
+  .gallery.duo { grid-template-columns:repeat(3, minmax(0, 1fr)); max-width:900px; }
+  @media (max-width:560px) { .gallery { grid-template-columns:repeat(2, minmax(0, 1fr)); } .gallery.duo { grid-template-columns:1fr; } }
   .gallery img { width:100%; border-radius:14px; display:block; }
   .compare { overflow-x:auto; }
   .compare table { border-collapse:collapse; width:auto; }
@@ -56,9 +56,11 @@ No-Barbell AI Gym Tracker</title>
   .compare .price { display:block; font-weight:400; font-size:12px; margin-top:4px; }
   .compare tbody th { text-align:left; background:var(--card); font-weight:600; white-space:nowrap; }
   .compare td.titanrep { background:#FFE9E0; font-weight:700; }
-  .compare td.yes { color:#15803D; font-size:18px; }
-  .compare td.partial { color:#B45309; font-size:18px; }
-  .compare td.no { color:#DC2626; font-size:16px; }
+  .compare td.yes { color:#15803D; }
+  .compare td.partial { color:#B45309; }
+  .compare td.no { color:#DC2626; }
+  .cmp-icon { display:inline-block; width:18px; height:18px; vertical-align:middle; }
+  .cmp-legend-item { display:inline-flex; align-items:center; gap:5px; margin-right:14px; }
   .compare .legend { margin-top:12px; font-size:14px; color:var(--muted); }
   footer { padding:40px 0 56px; text-align:center; color:var(--muted); font-size:15px; }
   footer a { color:var(--muted); margin:0 12px; }
@@ -66,16 +68,21 @@ No-Barbell AI Gym Tracker</title>
 </style>
 </head>
 <body>
-<div class="wrap">
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+  <symbol id="i-yes" viewBox="0 0 20 20" fill="none"><path d="M4.5 10.5L8.2 14.2L15.5 6.3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-partial" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2"/><path d="M10 3a7 7 0 0 1 0 14V3Z" fill="currentColor"/></symbol>
+  <symbol id="i-no" viewBox="0 0 20 20" fill="none"><path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+</svg>
+<header>
+  <div>
+    <h1 aria-label="Titanrep"><img class="title-art" src="title.png" alt="Titanrep"></h1>
+    <p class="tagline">No-Barbell AI Gym Tracker<br>Machines, cables, and dumbbells.<br><strong>iOS only for now.</strong></p>
+    <a class="hero-btn" href="#signup">Test Titanrep now</a>
+  </div>
+  <img class="header-icon" src="icon.png" alt="Titanrep app icon">
+</header>
 
-  <header>
-    <div>
-      <h1 aria-label="Titanrep"><img class="title-art" src="title.png" alt="Titanrep"></h1>
-      <p class="tagline">No-Barbell AI Gym Tracker<br>Machines, cables, and dumbbells.<br><strong>iOS only for now.</strong></p>
-      <a class="hero-btn" href="#signup">Test Titanrep now</a>
-    </div>
-    <img class="header-icon" src="icon.png" alt="Titanrep app icon">
-  </header>
+<div class="wrap">
 
   <section>
     <h2>Built for the gym you actually go to</h2>
@@ -122,8 +129,8 @@ No-Barbell AI Gym Tracker</title>
   <section class="shots">
     <h2>See the app</h2>
     <div class="toggle" role="tablist">
-      <button id="tab-iphone" class="active" type="button">iPhone</button>
-      <button id="tab-duo" type="button">Duo</button>
+      <button id="tab-iphone" class="active" type="button" role="tab" aria-selected="true">iPhone</button>
+      <button id="tab-duo" type="button" role="tab" aria-selected="false">Duo</button>
     </div>
     <div class="gallery" id="gallery"></div>
   </section>
@@ -134,24 +141,24 @@ No-Barbell AI Gym Tracker</title>
 <table>
 <thead><tr><th scope="col">Feature</th><th scope="col" class="titanrep">Titanrep<span class="price">$29.99/yr</span></th><th scope="col" class="">Hevy<span class="price">$23.99/yr</span></th><th scope="col" class="">Strong<span class="price">$29.99/yr</span></th><th scope="col" class="">Fitbod<span class="price">$95.99/yr</span></th><th scope="col" class="">Jefit<span class="price">$69.99/yr</span></th><th scope="col" class="">Boostcamp<span class="price">Free / Pro $59.99/yr</span></th></tr></thead>
 <tbody>
-<tr><th scope="row">No barbells</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="no" aria-label="no">✗</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="no" aria-label="no">✗</td></tr>
-<tr><th scope="row">No account</th><td class="yes titanrep" aria-label="yes">✓</td><td class="no" aria-label="no">✗</td><td class="no" aria-label="no">✗</td><td class="no" aria-label="no">✗</td><td class="no" aria-label="no">✗</td><td class="no" aria-label="no">✗</td></tr>
-<tr><th scope="row">Duo support</th><td class="yes titanrep" aria-label="yes">✓</td><td class="no" aria-label="no">✗</td><td class="no" aria-label="no">✗</td><td class="no" aria-label="no">✗</td><td class="no" aria-label="no">✗</td><td class="no" aria-label="no">✗</td></tr>
-<tr><th scope="row">Pain flag swap</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="no" aria-label="no">✗</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td></tr>
-<tr><th scope="row">Workout info calculated</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="no" aria-label="no">✗</td><td class="yes" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td></tr>
-<tr><th scope="row">Alternates every spot</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td></tr>
-<tr><th scope="row">Stall + deload figured</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="no" aria-label="no">✗</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td></tr>
-<tr><th scope="row">AI coaching</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="no" aria-label="no">✗</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td></tr>
-<tr><th scope="row">Programs by goal</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="no" aria-label="no">✗</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td></tr>
-<tr><th scope="row">Rest time calculated</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="yes" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td></tr>
-<tr><th scope="row">Every PR + date</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td></tr>
-<tr><th scope="row">Export history</th><td class="yes titanrep" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td></tr>
-<tr><th scope="row">Workout history</th><td class="yes titanrep" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td></tr>
-<tr><th scope="row">Exercise history</th><td class="yes titanrep" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td></tr>
-<tr><th scope="row">Manual</th><td class="yes titanrep" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td></tr>
-<tr><th scope="row">Apple Watch app</th><td class="partial titanrep" aria-label="partial">◐</td><td class="yes" aria-label="yes">✓</td><td class="yes" aria-label="yes">✓</td><td class="partial" aria-label="partial">◐</td><td class="partial" aria-label="partial">◐</td><td class="yes" aria-label="yes">✓</td></tr>
+<tr><th scope="row">No barbells</th><td class="yes titanrep" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td></tr>
+<tr><th scope="row">No account</th><td class="yes titanrep" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td></tr>
+<tr><th scope="row">Duo support</th><td class="yes titanrep" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td></tr>
+<tr><th scope="row">Pain flag swap</th><td class="yes titanrep" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td></tr>
+<tr><th scope="row">Workout info calculated</th><td class="yes titanrep" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td></tr>
+<tr><th scope="row">Alternates every spot</th><td class="yes titanrep" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td></tr>
+<tr><th scope="row">Stall + deload figured</th><td class="yes titanrep" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td></tr>
+<tr><th scope="row">AI coaching</th><td class="yes titanrep" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td></tr>
+<tr><th scope="row">Programs by goal</th><td class="yes titanrep" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="no" aria-label="no"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td></tr>
+<tr><th scope="row">Rest time calculated</th><td class="yes titanrep" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td></tr>
+<tr><th scope="row">Every PR + date</th><td class="yes titanrep" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td></tr>
+<tr><th scope="row">Export history</th><td class="yes titanrep" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td></tr>
+<tr><th scope="row">Workout history</th><td class="yes titanrep" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td></tr>
+<tr><th scope="row">Exercise history</th><td class="yes titanrep" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td></tr>
+<tr><th scope="row">Manual</th><td class="yes titanrep" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td></tr>
+<tr><th scope="row">Apple Watch app</th><td class="partial titanrep" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="partial" aria-label="partial"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg></td><td class="yes" aria-label="yes"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg></td></tr>
 </tbody></table>
-    <p class="legend">✓ Yes &nbsp; ◐ Partially &nbsp; ✗ No</p>
+    <p class="legend"><span class="cmp-legend-item" style="color:#15803D"><svg class="cmp-icon" aria-hidden="true"><use href="#i-yes"/></svg><span>Yes</span></span><span class="cmp-legend-item" style="color:#B45309"><svg class="cmp-icon" aria-hidden="true"><use href="#i-partial"/></svg><span>Partially</span></span><span class="cmp-legend-item" style="color:#DC2626"><svg class="cmp-icon" aria-hidden="true"><use href="#i-no"/></svg><span>No</span></span></p>
     <p class="legend">Prices and features checked December 14, 2026.</p>
     </div>
   </section>
@@ -238,14 +245,12 @@ No-Barbell AI Gym Tracker</title>
       '<img src="' + src + '" alt="Titanrep picture ' + (i + 1) + '" loading="lazy">').join("");
     tabIphone.classList.toggle("active", kind === "iphone");
     tabDuo.classList.toggle("active", kind === "duo");
+    tabIphone.setAttribute("aria-selected", kind === "iphone" ? "true" : "false");
+    tabDuo.setAttribute("aria-selected", kind === "duo" ? "true" : "false");
   }
   tabIphone.addEventListener("click", () => show("iphone"));
   tabDuo.addEventListener("click", () => show("duo"));
   fetch("pictures.json").then(r => r.json()).then(d => { pictures = d; show("iphone"); });
-  tabDuo.addEventListener("click", () => {
-    shot.src = "duo.jpg"; shot.alt = "Titanrep app pictures on iPhone Duo";
-    tabDuo.classList.add("active"); tabIphone.classList.remove("active");
-  });
 </script>
 </body>
 </html>
