@@ -63,9 +63,9 @@
   .gallery figure { margin:0; }
   .gallery figcaption { text-align:center; font-size:14px; font-weight:600; color:var(--muted); margin-top:8px; }
   .gallery figure { cursor:zoom-in; }
-  dialog.lightbox { border:none; padding:0; background:transparent; max-width:96vw; max-height:96vh; }
+  dialog.lightbox { border:none; padding:0; background:transparent; max-width:96vw; max-height:96vh; margin:auto; }
   dialog.lightbox::backdrop { background:rgba(0,0,0,0.85); }
-  dialog.lightbox img { max-width:96vw; max-height:92vh; display:block; border-radius:12px; cursor:zoom-out; }
+  dialog.lightbox img { max-width:96vw; max-height:86vh; display:block; border-radius:12px; cursor:zoom-out; }
   dialog.lightbox figcaption { text-align:center; color:#fff; font-weight:600; margin-top:10px; }
   .compare { overflow-x:auto; }
   .compare table { border-collapse:collapse; width:auto; }
@@ -264,7 +264,7 @@
     const captions = ["Your AI coach for every workout", "No barbell? No problem", "Programs for every goal", "Every lift, guided", "Coaching that knows your training", "Every PR, tracked", "Rest timer, built in", "Train around what hurts", "Your training, organized"];
     const dims = kind === "duo" ? ' width="1100" height="774"' : ' width="660" height="1434"';
     gallery.innerHTML = pictures[kind].map((src, i) =>
-      '<figure data-src="' + src + '" data-caption="' + captions[i] + '"><img src="' + src + '" alt="Titanrep: ' + captions[i] + '" loading="lazy"' + dims + '><figcaption>' + captions[i] + '</figcaption></figure>').join("");
+      '<figure tabindex="0" role="button" aria-label="Enlarge picture: ' + captions[i] + '" data-src="' + src + '" data-caption="' + captions[i] + '"><img src="' + src + '" alt="Titanrep: ' + captions[i] + '" loading="lazy"' + dims + '><figcaption>' + captions[i] + '</figcaption></figure>').join("");
     tabIphone.classList.toggle("active", kind === "iphone");
     tabDuo.classList.toggle("active", kind === "duo");
     tabIphone.setAttribute("aria-selected", kind === "iphone" ? "true" : "false");
@@ -287,6 +287,13 @@
     lightbox.showModal();
   });
   lightbox.addEventListener("click", () => lightbox.close());
+  gallery.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const fig = e.target.closest("figure[data-src]");
+    if (!fig) return;
+    e.preventDefault();
+    fig.click();
+  });
 </script>
 </body>
 </html>
