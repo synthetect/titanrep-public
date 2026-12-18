@@ -67,6 +67,8 @@
   dialog.lightbox::backdrop { background:rgba(0,0,0,0.85); }
   dialog.lightbox img { max-width:96vw; max-height:86vh; display:block; border-radius:12px; cursor:zoom-out; }
   dialog.lightbox figcaption { text-align:center; color:#fff; font-weight:600; margin-top:10px; }
+  dialog.lightbox figure { position:relative; margin:0; }
+  dialog.lightbox .close { position:absolute; top:10px; right:10px; width:40px; height:40px; border:none; border-radius:50%; background:rgba(0,0,0,0.65); color:#fff; font-size:22px; line-height:1; cursor:pointer; }
   .compare { overflow-x:auto; }
   .compare table { border-collapse:collapse; width:auto; }
   .compare th, .compare td { border:1px solid var(--border); padding:10px 6px; text-align:center; font-size:14px; }
@@ -275,7 +277,7 @@
   fetch("pictures.json").then(r => r.json()).then(d => { pictures = d; show("iphone"); });
   const lightbox = document.createElement("dialog");
   lightbox.className = "lightbox";
-  lightbox.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>';
+  lightbox.innerHTML = '<figure><img alt=""><button class="close" type="button" aria-label="Close enlarged picture">&times;</button><figcaption></figcaption></figure>';
   document.body.appendChild(lightbox);
   gallery.addEventListener("click", (e) => {
     const fig = e.target.closest("figure[data-src]");
