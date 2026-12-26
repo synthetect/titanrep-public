@@ -4,23 +4,122 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy for Titanrep</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body { font-family: -apple-system, system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #333; }
-h1 { font-size: 28px; }
-p { font-size: 16px; }
+:root { --orange:#FF5A1F; --bg:#F2F2F5; --card:#FFFFFF; --text:#1C1B1A; --muted:#62626C; --border:#C6C6D1; }
+* { box-sizing:border-box; }
+body { font-family:"Inter", -apple-system, system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; margin:0; padding:0 16px 56px; }
+.topbar { max-width:800px; margin:0 auto; padding:18px 0; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.brand { font-family:"Archivo", system-ui, sans-serif; font-weight:800; font-size:18px; letter-spacing:0.04em; text-transform:uppercase; color:var(--text); text-decoration:none; }
+.brand span { color:var(--orange); }
+.topnav { display:flex; gap:18px; flex-wrap:wrap; }
+.topnav a { color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; }
+.topnav a:hover, .topnav a.active { color:var(--orange); }
+main { max-width:800px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:32px 28px; }
+h1 { font-family:"Archivo", system-ui, sans-serif; font-weight:800; font-size:28px; line-height:1.15; margin:0 0 12px; }
+h2 { font-family:"Archivo", system-ui, sans-serif; font-weight:700; font-size:19px; margin:28px 0 8px; }
+p, li { font-size:16px; }
+main a { color:var(--orange); text-decoration-thickness:1px; text-underline-offset:2px; }
+@media (max-width:560px) { main { padding:24px 18px; } }
 </style>
 </head>
 <body>
+<header class="topbar">
+  <a class="brand" href="/">Titan<span>rep</span></a>
+  <nav class="topnav" aria-label="Site navigation">
+    <a href="/">Home</a>
+    <a href="/manual/">User Manual</a>
+    <a href="/privacy.html" class="active">Privacy Policy</a>
+    <a href="/support.html">Support</a>
+  </nav>
+</header>
+<main>
 <h1>Privacy Policy for Titanrep</h1>
-<p>Last updated: December 25, 2026</p>
-<p>Titanrep is operated by Synthetect LLC. Contact Synthetect LLC at titanrep@synthetect.com.</p>
-<p>Titanrep has no account or sign-in. Titanrep does not ask for your personal information.</p>
-<p>Titanrep generates a random UUID on your iPhone and sends that UUID with subscription, referral, feedback, disclaimer, premium-usage, and free-workout records so those records can be tied together.</p>
-<p>Titanrep collects data from the app, from subscription notices, and from feedback you submit. That data can include the UUID, subscription and transaction identifiers, products purchased, purchase and expiry dates, price and currency, referral codes and referral status, timezone, free-workout-used state, disclaimer acceptance, premium-feature use, feedback text, app version, device model, and operating system version. With your permission, Titanrep writes a finished workout to Apple Health.</p>
-<p>Titanrep uses that data to provide subscriptions and Premium features, run referrals and the free workout, answer feedback, prove disclaimer acceptance, prevent abuse, and meet legal obligations. Titanrep is allowed to use the data because Titanrep needs the data to provide what you asked for, because Titanrep needs the data to operate Titanrep and prevent abuse, because you gave Titanrep permission where Titanrep asked for permission, and because a law requires Titanrep to keep or use the data.</p>
-<p>Third-party services process purchases and subscriptions, manage subscription and lifetime purchase state, store Titanrep server records, deliver email and notifications, and provide font files. Each third party is required to protect user data to the same or an equal standard stated in this policy. Data may be processed in the United States and other countries where those third-party services operate.</p>
-<p>Titanrep does not sell or share personal information. Titanrep does not use data to track you across other companies’ apps or websites.</p>
-<p>Disclaimer acceptance records are kept for seven years. Premium-usage and free-workout-completed records are kept for one year. Referral, phone-switch, and subscription-notice server records are deleted five years after they ended. A record tied to an active subscription is kept while that subscription is active. An email address entered on titanrep.app by a person asking to be part of the early testers is deleted no later than one month after it is received. The feedback information that can be filled out in the app is retained for one year.</p>
-<p>You can revoke Apple Health permission in iOS Settings. You can manage or cancel a subscription in your Apple account subscription settings. You may request access to, correction of, deletion of, restriction of, or a portable copy of your server records, and you may object to Titanrep using your data to operate Titanrep and prevent abuse, by contacting Synthetect LLC at titanrep@synthetect.com. You may withdraw permission where Titanrep asked for permission. You may complain to your local data protection authority. Records needed to prove disclaimer acceptance, run an active subscription or referral, or meet legal obligations may be kept for the periods stated above.</p>
+<p><strong>Last updated:</strong> December 22, 2026</p>
+<p>Titanrep is operated by Synthetect LLC. This policy lists every place Titanrep sends data, what is sent there, and why. It covers the Titanrep iPhone app, the Titanrep Apple Watch app, the Titanrep server, and the Titanrep website waitlist.</p>
+<p>Titanrep has no account or sign-in, and it does not ask for your name or email address in the app. Titanrep does contain a persistent app user identifier, described below, which links the subscription, referral, and server records for one lifter together. Titanrep contains no advertising, analytics, or crash-reporting software, does not sell data, and does not use data to track you across other companies&#x27; apps or websites.</p>
+<p>Every internet request Titanrep makes also carries ordinary network information, such as your IP address, the time of the request, and basic app, device, or browser information, to the destination receiving that request. The sections below name the additional data sent to each destination.</p>
+<h2>What stays on your iPhone</h2>
+<p>Your workout history, exercises, sets, reps, weights, notes, feeling ratings, pain flags, program selections, profile answers, and preferences are stored in a database on your iPhone. That workout data is not sent to Synthetect LLC, Firebase, RevenueCat, or the referral server. The only exceptions are the specific items named in this policy: a finished workout&#x27;s type, start, finish, and duration can go to Apple Health; the current exercise name, set numbers, and rest-timer state go to your paired Apple Watch; and an export file or referral code goes where you choose to share it.</p>
+<p>Titanrep also stores settings, subscription state, queued Apple Health workouts, and similar app state on your iPhone. Deleting Titanrep deletes the on-device database and that app state from the iPhone, subject to any device backup you keep, as described below.</p>
+<p>Some values are stored in the iPhone keychain so they survive deleting and reinstalling Titanrep: the app user identifier, whether the free workout has been used, whether onboarding and the disclaimer were completed, and the Apple App Attest key identifier and Firebase App Check artifact described below. Those keychain values stay on that iPhone and are not synced through iCloud by Titanrep. They may remain on the iPhone after Titanrep is deleted, so a reinstall on the same iPhone is recognised as the same lifter.</p>
+<p>If you back up your iPhone to iCloud or to a computer, your backup may include Titanrep app data under your own Apple backup settings. Titanrep does not separately upload your workout database to iCloud or to any Synthetect LLC server.</p>
+<h2>The app user identifier</h2>
+<p>When Titanrep first needs one, it generates a random app user identifier (a UUID) on your iPhone and stores it in the keychain. Titanrep uses that identifier as the RevenueCat app user identifier and sends it with the Firebase, referral-server, and phone-switch records described below, so those records can be tied to the same subscription. The identifier is not your name or email address, but records carrying the same identifier can be linked to each other. If you restore a subscription on a new iPhone, the phone-switch record described below can return the earlier identifier to the new iPhone, and Titanrep then uses that identifier again.</p>
+<h2>Apple Health</h2>
+<p>If you grant Apple Health permission, Titanrep writes each finished workout to Apple Health on your iPhone using Apple&#x27;s HealthKit framework. The workout written is Traditional Strength Training, with its real start time, finish time, and duration, plus a Titanrep sync identifier and sync version so the same workout handed over twice is recognised as one workout instead of being recorded twice. Titanrep does not read data from Apple Health.</p>
+<p>The Titanrep Apple Watch app also asks for HealthKit permission and runs an Apple workout session while a workout is in progress, so watchOS keeps the rest timer in front and updating. That Watch session is never saved, so it records no workout in Apple Health.</p>
+<p>You can revoke Apple Health permission at any time in the iOS Settings app under Privacy &amp; Security &gt; Health, and you can delete workouts Titanrep wrote in the Apple Health app.</p>
+<h2>Your paired Apple Watch</h2>
+<p>Titanrep sends rest-timer messages from your iPhone to your paired Apple Watch. Those messages contain the timer action (workout started, rest started, paused, resumed, done, dismissed, or workout ended), the rest end time or remaining time, the rest length, the set number and total sets, the current exercise name, and, on a between-sides rest, a label such as &quot;LEFT LEG NEXT&quot;. The Watch app uses those messages only to show the rest timer and to start and end its Apple workout session. Titanrep does not send your sets, reps, or weights to the Watch.</p>
+<h2>Apple and the App Store</h2>
+<p>Purchases and subscriptions are processed by Apple through the App Store. Apple receives your Apple account and payment information under Apple&#x27;s own terms; Titanrep does not see or store your payment card information. Titanrep asks Apple, through StoreKit and RevenueCat, which products you own, whether a subscription is active, and whether you are eligible for a trial or introductory price.</p>
+<p>If Titanrep asks Apple to show the App Store review prompt and you choose to rate or review Titanrep, that rating or review goes to Apple. Tapping a Terms of Use link opens Apple&#x27;s website, and sharing a referral code includes a link to Titanrep in the App Store; Apple receives the ordinary network information for those requests.</p>
+<h2>RevenueCat</h2>
+<p>Titanrep uses RevenueCat to manage subscriptions and lifetime purchases, to show prices and offers, and to check whether Titanrep Premium is active. Titanrep contacts RevenueCat when the app launches and returns to the foreground, when the paywall loads, and when you purchase or restore. RevenueCat receives the app user identifier, the App Store receipt and transaction and subscription identifiers, the products purchased, purchase, renewal, cancellation, and expiry dates, price and currency, trial and introductory-price state, the country or storefront reported by the App Store, and basic device, operating system, app version, and locale information sent by the RevenueCat software.</p>
+<p>RevenueCat also sends purchase-event notices about your subscription to the Titanrep server, and the Titanrep server reads your RevenueCat subscriber record and asks RevenueCat to extend a subscription when a referral free month is earned, as described in the referral-server section below. RevenueCat&#x27;s privacy policy is at revenuecat.com/privacy.</p>
+<h2>Google Firebase: records the app writes directly</h2>
+<p>Titanrep uses Google Firebase, including Cloud Firestore, to store the records in this section on Google&#x27;s servers. Each record carries the app user identifier unless stated otherwise. None of these records contains your workout sets, reps, weights, or notes. Google&#x27;s privacy policy is at policies.google.com/privacy.</p>
+<ul>
+<li><strong>Disclaimer acceptance.</strong> When you accept the health and safety disclaimer, Titanrep stores the app user identifier, the disclaimer version, the time of acceptance, the Titanrep app version, your device model, and your iOS version. This record is kept for seven years so acceptance can be proven if needed.</li>
+<li><strong>Premium usage.</strong> When you use a premium feature — starting a workout past the free workout, exporting data, or importing data — Titanrep stores the app user identifier, the time, which feature was used, and, when available, the App Store transaction identifier for your current subscription. This record is kept for one year and is used to verify premium access and spot paywall problems.</li>
+<li><strong>Free workout completed.</strong> When you complete the free workout, Titanrep stores the app user identifier and the time. This record is kept for one year and is used for conversion counts.</li>
+<li><strong>Feedback.</strong> If you submit feedback from within Titanrep, Titanrep stores the text you typed, the app user identifier, the time, and the app version. This record is kept for one year. The feedback text is also emailed to Synthetect LLC through Resend, as described below. Do not include personal information in feedback that you do not want stored and emailed this way.</li>
+</ul>
+<h2>The Titanrep server on Firebase Cloud Functions</h2>
+<p>Titanrep runs server functions on Google Firebase Cloud Functions, in the same Firebase project, to run the referral program and the phone-switch record. Titanrep sends an app user identifier and, for the calls that need it, a referral code, your phone timezone, a subscription identifier, or a free-workout-used flag to that server. The server stores its records in Cloud Firestore on Google&#x27;s servers. Server records that have ended are deleted five years after they ended; a record tied to an active subscription is kept while that subscription is active.</p>
+<ul>
+<li><strong>Referral status.</strong> When Titanrep asks for your referral code and counts, it sends the app user identifier and your phone timezone, so referral dates are counted in your timezone. The server reads your RevenueCat subscriber record to check whether you may have a code, and it stores your referral code, the app user identifiers and subscription and transaction identifiers seen for you, your timezone, whether the subscription is a sandbox test subscription or a real one, and your pending, earned, and granted free-month counts and dates.</li>
+<li><strong>Checking, saving, committing, and discarding a referral code.</strong> When you enter a friend&#x27;s referral code, Titanrep sends your app user identifier and that code to the server to check it. At checkout, Titanrep sends the same information to save the code, then tells the server to commit the save if the subscription succeeds or discard it if the subscription does not go through. The server stores the code used, the app user identifiers of the friend and the member, the subscription and transaction identifiers for both, the plan, the referral status (such as entered, pending, earned, granted, or ended), and the dates each step happened.</li>
+<li><strong>RevenueCat purchase notices.</strong> RevenueCat sends the Titanrep server a notice when a subscription is purchased, renewed, cancelled, refunded, or expires. Those notices contain the RevenueCat event identifier and time, the app user identifiers on the subscription, the product and plan, transaction and subscription identifiers, purchase and expiry dates, price and currency information RevenueCat includes, and whether the purchase is a sandbox test or a real purchase. The server stores the notice identifiers and the referral and subscription state it works out from them, so a notice sent twice is not acted on twice and an earned free month is granted once.</li>
+<li><strong>Granting an earned free month.</strong> When a referred friend first pays, the server reads the member&#x27;s RevenueCat subscriber record and asks RevenueCat to extend the member&#x27;s current subscription by one calendar month. The server stores the grant attempts, dates, and any failure reason on the referral record. If the grant fails for good, the server emails Synthetect LLC through Resend, as described below.</li>
+<li><strong>Phone-switch record.</strong> So a subscription and the free-workout-used flag follow you to a new iPhone, Titanrep sends the server the app user identifier, the subscription identifier (the original transaction identifier when available), and whether the free workout has been used, when you purchase and when you complete the free workout. When you tap Restore Purchases on a new iPhone, Titanrep sends the subscription identifier to the server, and the server returns the app user identifier and free-workout-used flag stored for that subscription. The server stores that identifier, subscription identifier, flag, and the time the record was last updated.</li>
+</ul>
+<h2>Firebase App Check and Apple App Attest</h2>
+<p>Titanrep proves to Firebase that requests come from a real copy of Titanrep on a real iPhone. To do that, the app asks Apple&#x27;s App Attest service to attest the app, and it sends the App Attest key identifier, the attestation or assertion Apple produces, the Firebase challenge, and the Firebase artifact to Google&#x27;s Firebase App Check service in exchange for a short-lived App Check token. Titanrep then sends that token with its direct Firebase writes and with its referral-server and phone-switch calls. The App Attest key identifier and the Firebase artifact are stored in your iPhone keychain.</p>
+<h2>Resend email</h2>
+<p>Titanrep uses Resend to send three kinds of email. Resend receives the email content, the sending and receiving addresses, and an idempotency identifier for the message, and delivers the email.</p>
+<ul>
+<li><strong>Feedback email.</strong> The text of feedback you submit in Titanrep (up to the first 5,000 characters) is emailed through Resend to feedback.titanrep@synthetect.com so Synthetect LLC can read and act on it. The email contains the feedback text; it does not contain the app user identifier or app version stored in the Firebase feedback record.</li>
+<li><strong>Referral grant failure email.</strong> If an earned referral free month cannot be granted automatically, the server emails titanrep@synthetect.com through Resend so the free month can be given by hand. That email contains the referral record identifier and code, the member&#x27;s app user identifier, subscription and transaction identifiers, plan, sandbox-or-real state, expiry date and subscription state, the dates the free month was earned and the grant failed, the step that failed, and the exact error.</li>
+<li><strong>Waitlist email.</strong> Waitlist sign-ups from the Titanrep website are emailed through Resend to a Pushover email gateway address, as described in the website section below. If that notification fails for good, the waitlist email address and the failure reason are emailed through Resend to titanrep@synthetect.com.</li>
+</ul>
+<p>Email delivered to Synthetect LLC is kept in Synthetect LLC&#x27;s mailbox until it is deleted there. Resend processes the email to deliver it under Resend&#x27;s own privacy terms.</p>
+<h2>Google Fonts</h2>
+<p>Titanrep loads its Archivo and Inter typefaces from Google Fonts when the app starts. Google receives your IP address, basic device and browser information from the request, and which font files were requested, and serves the font files from Google&#x27;s servers. No workout data, app user identifier, or subscription information is sent to Google Fonts.</p>
+<h2>The Titanrep website and waitlist</h2>
+<p>Tapping the Privacy Policy, Manual, or Support link in Titanrep opens titanrep.app in your browser. The website host receives your IP address and basic browser information for that visit, as with any website.</p>
+<p>If you leave your email address on the Titanrep website waitlist, that email address and the time you signed up are stored in Google Firebase. The server then sends the email address through Resend to a Pushover email gateway, so Synthetect LLC receives a Pushover notification containing the address and can send the invitation. If that notification fails for good, the email address and the failure reason are emailed through Resend to titanrep@synthetect.com instead, and the failure is marked on the waitlist record. Waitlist email addresses are used only to send Titanrep test or launch invitations. Contact Synthetect LLC at the address below to have a waitlist email address deleted.</p>
+<h2>Sharing and export, only when you choose</h2>
+<p>Nothing in this section happens unless you tap Share or Export and choose a destination.</p>
+<ul>
+<li><strong>Referral code sharing.</strong> Sharing your referral code sends the invitation text, your referral code, and the Titanrep App Store link to the app or person you choose, or copies that text to your clipboard if sharing is unavailable.</li>
+<li><strong>Workout history export.</strong> Exporting creates a file on your iPhone containing your workout history (workouts, exercises, sets, reps, weights, dates, durations, notes, feeling ratings, and personal-record flags), your profile answers, your pain flags, your program resets, the export date, and the Titanrep app version. Titanrep hands that file to the iOS share sheet, and it goes only to the destination you choose. Anyone you send the file to can read everything in it.</li>
+</ul>
+<h2>How long data is kept</h2>
+<ul>
+<li>Workout data on your iPhone is kept until you delete it in Titanrep, delete Titanrep, or erase the iPhone, subject to any device backup you keep.</li>
+<li>Keychain values on your iPhone may remain after Titanrep is deleted, as described above, until the iPhone is erased.</li>
+<li>Disclaimer acceptance records are kept for seven years. Premium-usage, free-workout-completed, and feedback records are kept for one year.</li>
+<li>Referral, phone-switch, and RevenueCat-notice server records are deleted five years after they ended. A record tied to an active subscription is kept while that subscription is active.</li>
+<li>Email delivered to Synthetect LLC is kept in its mailbox until deleted there.</li>
+<li>Apple, RevenueCat, Google, Resend, and Pushover keep the data they receive under their own privacy policies and retention rules.</li>
+</ul>
+<h2>Your controls</h2>
+<ul>
+<li>You can delete individual workouts in Titanrep, and deleting Titanrep deletes the on-device workout database.</li>
+<li>You can revoke Apple Health permission in the iOS Settings app, and delete workouts Titanrep wrote in the Apple Health app.</li>
+<li>You can manage or cancel a subscription in your Apple account subscription settings. Cancelling stops future charges; it does not by itself delete the server records described above, which are kept for the periods stated.</li>
+<li>To ask what server records Titanrep holds for your app user identifier, or to ask for those records or a waitlist email address to be deleted, contact Synthetect LLC at titanrep@synthetect.com. Records Titanrep must keep to prove disclaimer acceptance, run an active subscription or referral, or meet legal obligations may be kept for the periods stated in this policy.</li>
+</ul>
+<h2>Children</h2>
+<p>Titanrep is not directed at children under 13, and Synthetect LLC does not knowingly collect data from children.</p>
+<h2>Changes to this policy</h2>
+<p>If this privacy policy changes, the updated version will be posted at this URL with a revised &quot;Last updated&quot; date.</p>
+<h2>Contact</h2>
+<p>For questions about this privacy policy, contact Synthetect LLC at titanrep@synthetect.com.</p>
+</main>
 </body>
 </html>
