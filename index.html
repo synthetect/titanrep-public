@@ -231,7 +231,7 @@
     try {
       const id = await sha256(email);
       const url = "https://firestore.googleapis.com/v1/projects/" + PROJECT +
-        "/databases/(default)/documents/waitlist?documentId=" + id +
+        "/databases/(default)/documents/website_testers?documentId=" + id +
         "&key=" + API_KEY;
       const res = await fetch(url, {
         method: "POST",
